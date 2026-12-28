@@ -1,3 +1,3 @@
 # Opening image
 
-Upload the approved opening infographic as `opening-infographic.png`. It should appear on the very first frame. The source image was not available in the current working session, so it has not been substituted with a different image.
+Upload the approved original infographic as `opening-infographic.webp` in this folder. The renderer expects this exact filename and format; it will appear from the first video frame.
