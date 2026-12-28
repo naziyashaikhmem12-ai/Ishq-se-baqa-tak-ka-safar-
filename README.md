@@ -1,27 +1,25 @@
 # عشق سے بقا تک — صوفیانہ سفر
 
-Urdu narrated explainer-video project exploring five spiritual stages: جمال و محویت، وصال و قرب، غلامی و خاکساری، فنا و مجاہدہ، and سرمستی و بقا.
+Urdu narrated video project based on the supplied five-stage Sufi infographic.
 
-## Project contents
-- `script/urdu-voiceover.md` — Urdu narration draft.
-- `visuals/scene-plan.md` — Full HD cinematic scene plan.
-- `subtitles/urdu.srt` — Urdu subtitle starter.
-- `render/render.py` — Edge TTS + FFmpeg starter renderer.
-- `.github/workflows/render-video.yml` — Manual GitHub Actions workflow.
+## Production assets and structure
+- `script/urdu-voiceover.md` — Urdu narration master script.
+- `visuals/scene-plan.md` — visual direction and scene plan.
+- `subtitles/urdu.srt` — Urdu subtitle file.
+- `assets/opening-infographic.webp` — **required original infographic**; it must be added at this exact path before rendering.
+- `render/render.py` — Urdu TTS, FFmpeg video, captions and ambient audio renderer.
+- `.github/workflows/render-video.yml` — manual GitHub Actions render workflow.
 
-## Important: add the opening infographic
-Upload the approved infographic from the earlier conversation to `assets/opening-infographic.png`. The source image itself was not available in the current working session, so it has not been substituted. The renderer will stop with a clear message until this image is added.
+## Render the MP4
+1. Ensure the supplied infographic is present at `assets/opening-infographic.webp`.
+2. Open the repository's **Actions** tab.
+3. Select **Render Urdu Video** and click **Run workflow**.
+4. Download the MP4 artifact named `ishq-se-baqa-tak-urdu-video` after the run succeeds.
 
-## Generate an MP4
-1. Open the repository's **Actions** tab.
-2. Select **Render Urdu Video**.
-3. Click **Run workflow**.
-4. Download `ishq-se-baqa-tak-urdu-video` from the completed run's Artifacts.
+The renderer uses the Microsoft Edge Urdu voice `ur-PK-AsadNeural`, a 1920×1080 H.264 MP4, the Urdu SRT captions and a quiet ambient audio bed. Review pronunciation, caption timing and audio balance before publication.
 
-The workflow uses Microsoft Edge TTS voice `ur-PK-AsadNeural`, then FFmpeg to produce a 1920×1080 MP4. Review pronunciation and timing before publication.
-
-## Current production limitation
-This is a working starter pipeline, not yet the requested finished 5–7 minute cinematic edit. The current renderer uses the opening infographic as a single still image with a slow zoom for the duration of the narration; it does not yet assemble the five separate cinematic scenes, timed transitions, or background music. The detailed scene plan is provided for the next production pass.
+## Current production status and limitations
+The narration, subtitle file, render script and workflow are in the repository. The original infographic was supplied in this chat, but it has **not yet been committed to the repository**; the render workflow will stop until that exact image is present at the path above. The current renderer uses the infographic as the visual throughout with a gentle zoom. It is not yet a multi-scene cinematic edit with five separately generated visual sequences and transitions.
 
 ## Editorial care
-The poem's attribution should be checked against a reliable edition before being stated as certain. The script explains *fana* as the diminishing of ego and self-centredness in servitude to God—not a literal merging of Creator and creation.
+The poem's attribution to Bu Ali Shah Qalandar should be described as an attribution rather than a certainty unless verified against a reliable edition. The narration explains *fana* as the diminishing of ego and self-centredness in servitude to God—not a literal merging of Creator and creation.
