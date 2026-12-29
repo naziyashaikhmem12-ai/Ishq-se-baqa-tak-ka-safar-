@@ -1,0 +1,44 @@
+# Ishq se Baqa Tak — Sufi Journey
+
+> A narrated Urdu educational video project exploring five stages of the Sufi spiritual journey: Ishq, Ma'rifat, Tasleem, Fana, and Baqa.
+
+## Project
+
+Repository: https://github.com/naziyashaikhmem12-ai/Ishq-se-baqa-tak-ka-safar-
+
+The project produces an Urdu-narrated video with Urdu subtitles, a Sufi-inspired visual treatment, and a quiet ambient audio bed. The intended output is a 1920×1080 H.264 MP4.
+
+## Primary project files
+
+- [README.md](README.md): project overview and production instructions.
+- [script/urdu-voiceover.md](script/urdu-voiceover.md): master Urdu narration.
+- [visuals/scene-plan.md](visuals/scene-plan.md): visual direction and scene plan.
+- [subtitles/urdu.srt](subtitles/urdu.srt): Urdu subtitle file.
+- [render/render.py](render/render.py): video rendering script.
+- [render/requirements.txt](render/requirements.txt): Python dependencies.
+- [.github/workflows/render-video.yml](.github/workflows/render-video.yml): GitHub Actions workflow for rendering.
+- [assets/README.md](assets/README.md): required visual asset instructions.
+- [audio/README.md](audio/README.md): audio asset notes.
+
+## Five spiritual stages
+
+1. **Ishq (عشق):** divine love as the beginning of the journey.
+2. **Ma'rifat (معرفت):** spiritual knowledge and recognition of truth.
+3. **Tasleem (تسلیم):** surrender, humility, and acceptance before God.
+4. **Fana (فنا):** diminishing ego and self-centredness through devotion and service.
+5. **Baqa (بقا):** abiding in faithful servitude, with compassion and service to creation.
+
+## Editorial guidance
+
+- Attribute the poem to Bu Ali Shah Qalandar as an attribution, not as a verified fact, unless a reliable edition confirms it.
+- Explain fana as the diminishing of ego and self-centredness in servitude to God. Do not describe it as a literal merging of Creator and creation.
+- Preserve the Urdu language and spiritual meaning. Do not invent quotations, sources, or religious claims.
+- The closing message is: love reaches its fulfilment through the fading of ego, excellence in servitude, and mercy towards God's creation.
+
+## Production status and limitations
+
+The intended opening visual is `assets/opening-infographic.webp`. It must exist in the repository for the current renderer and workflow to complete. A replacement infographic has been prepared locally, but it must not be described as committed to this repository unless the file is verified at that path on the main branch.
+
+The current renderer uses the opening infographic with a gentle zoom; it is not yet a fully cinematic five-scene edit with separately generated visual sequences and transitions.
+
+After a successful GitHub Actions run, download the artifact named `ishq-se-baqa-tak-urdu-video` and review Urdu pronunciation, subtitle timing, and audio balance before publication.
