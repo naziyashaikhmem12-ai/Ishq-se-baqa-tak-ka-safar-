@@ -10,7 +10,7 @@ IMAGE=ROOT/"assets/opening-infographic.webp"
 SCENE_DIR=ROOT/"assets/scenes"
 AUDIO=ROOT/"narration-v2.mp3"
 OUT=ROOT/"ishq-se-baqa-tak-urdu-v2.mp4"
-VOICE="ur-PK-AsadNeural"
+VOICE="ur-IN-SalmanNeural"
 PANEL_BOXES=[
  (0.025,0.39,0.19,0.83),(0.215,0.39,0.385,0.83),
  (0.415,0.39,0.585,0.83),(0.615,0.39,0.785,0.83),
@@ -22,7 +22,7 @@ def narration_text():
  return "\n".join(x for x in lines if x.strip() and not x.startswith("#"))
 
 async def make_audio():
- await edge_tts.Communicate(narration_text(),VOICE,rate="-8%",volume="+0%").save(str(AUDIO))
+ await edge_tts.Communicate(narration_text(),VOICE,rate="-5%",volume="+0%").save(str(AUDIO))
 
 def duration(path):
  return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)],text=True).strip())
@@ -62,6 +62,6 @@ def main():
   subprocess.run(["ffmpeg","-y","-i",str(silent),"-i",str(AUDIO),"-f","lavfi","-i","anoisesrc=color=pink:amplitude=0.012:sample_rate=44100",
    "-filter_complex",f"[0:v]{sub}[v];[1:a]volume=1.0[voice];[2:a]lowpass=f=420,volume=0.045[amb];[voice][amb]amix=inputs=2:duration=first:dropout_transition=2[aout]",
    "-map","[v]","-map","[aout]","-t",f"{audio_duration:.3f}","-c:v","libx264","-preset","medium","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart",str(OUT)],cwd=ROOT,check=True)
- print(f"Created {OUT} with five distinct visual chapters; narration {audio_duration:.1f}s")
+ print(f"Created {OUT}; Urdu voice: {VOICE}; narration {audio_duration:.1f}s")
 
 if __name__=="__main__": main()
